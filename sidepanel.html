@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Image Side Panel</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>AI Image</h1>
+          <p>xAI direct and fal.ai</p>
+        </div>
+        <span class="status-dot" aria-hidden="true"></span>
+      </header>
+
+      <section class="panel-section" aria-labelledby="provider-title">
+        <div class="section-heading">
+          <h2 id="provider-title">Provider</h2>
+        </div>
+        <label class="field-label" for="providerSelect">Provider</label>
+        <select id="providerSelect">
+          <option value="xai">xAI direct</option>
+          <option value="fal">fal.ai</option>
+        </select>
+      </section>
+
+      <section class="panel-section" aria-labelledby="api-key-title">
+        <div class="section-heading">
+          <h2 id="api-key-title">API Key</h2>
+          <span id="apiKeyState" class="pill">Not saved</span>
+        </div>
+        <label id="apiKeyLabel" class="field-label" for="apiKeyInput">API key</label>
+        <div class="inline-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste API key">
+          <button id="saveApiKeyButton" type="button">Save</button>
+        </div>
+      </section>
+
+      <section class="panel-section" aria-labelledby="generate-title">
+        <div class="section-heading">
+          <h2 id="generate-title">Generate</h2>
+          <span id="modelStatus" class="muted"></span>
+        </div>
+
+        <label class="field-label" for="modelSelect">Model</label>
+        <select id="modelSelect"></select>
+
+        <label class="field-label prompt-label" for="promptInput">Prompt</label>
+        <textarea id="promptInput" rows="7" placeholder="A cinematic product photo with crisp lighting and accurate lettering"></textarea>
+
+        <details id="falOptions" class="options-block">
+          <summary>fal.ai options</summary>
+          <div class="option-grid">
+            <label>
+              <span>Aspect ratio</span>
+              <select id="aspectRatioSelect">
+                <option value="">Model default</option>
+                <option value="1:1">1:1</option>
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+                <option value="4:3">4:3</option>
+                <option value="3:4">3:4</option>
+                <option value="3:2">3:2</option>
+                <option value="2:3">2:3</option>
+              </select>
+            </label>
+            <label>
+              <span>Output</span>
+              <select id="outputFormatSelect">
+                <option value="">Model default</option>
+                <option value="png">png</option>
+                <option value="jpeg">jpeg</option>
+                <option value="webp">webp</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <button id="generateButton" class="primary-button" type="button">Generate</button>
+        <div id="runningIndicator" class="running hidden" role="status" aria-live="polite">
+          Generating image...
+        </div>
+        <div id="messageArea" class="message hidden" role="alert"></div>
+      </section>
+
+      <section class="panel-section preview-section" aria-labelledby="preview-title">
+        <div class="section-heading">
+          <h2 id="preview-title">Latest Preview</h2>
+          <span id="latestFilename" class="muted"></span>
+        </div>
+        <div id="previewEmpty" class="preview-empty">No image generated yet.</div>
+        <img id="imagePreview" class="preview-image hidden" alt="Generated image preview">
+      </section>
+
+      <section class="panel-section" aria-labelledby="custom-models-title">
+        <div class="section-heading">
+          <h2 id="custom-models-title">Custom fal.ai Models</h2>
+          <span class="muted">Manual add</span>
+        </div>
+        <label class="field-label" for="customModelIdInput">Endpoint ID</label>
+        <input id="customModelIdInput" type="text" placeholder="owner/model-name">
+        <label class="field-label custom-label" for="customModelLabelInput">Label</label>
+        <div class="inline-row">
+          <input id="customModelLabelInput" type="text" placeholder="Optional display name">
+          <button id="addCustomModelButton" type="button">Add</button>
+        </div>
+        <div id="customModelsList" class="custom-model-list"></div>
+      </section>
+
+      <section class="panel-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">Prompt History</h2>
+          <span class="muted">Latest 20</span>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
